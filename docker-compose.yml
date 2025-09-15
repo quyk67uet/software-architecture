@@ -1,0 +1,23 @@
+version: '3.8'
+services:
+  desktop-remote:
+    image: ubuntu:latest
+    container_name: remote-desktop-ubuntu
+    environment:
+      - REMOTE_DISPLAY_PASS=mypassword123  # Cấu hình mật khẩu truy cập
+      - TZ=Asia/Ho_Chi_Minh  # Thiết lập múi giờ
+    ports:
+      - "5901:5901"  # Port cho giao thức VNC remote desktop
+      - "22:22"      # Port cho SSH connection
+    volumes:
+      - ./workspace:/root  # Mount thư mục làm việc
+    command: |
+      bash -c "
+        apt-get update && 
+        apt-get install -y openssh-server && 
+        service ssh start && 
+        tail -f /dev/null
+      "
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
